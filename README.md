@@ -63,12 +63,23 @@ MySQL must be running. It starts automatically with Windows.
 | `python manage.py seed_departments` | Adds 5 sample departments. Safe to run more than once. |
 | `python manage.py createsuperuser` | Creates a login for the admin panel at `/admin` |
 
+## Live website (Railway)
+
+The same code also runs online on [Railway](https://railway.com), with its own MySQL database:
+
+- **`Dockerfile`** tells Railway how to build the app: install Python and the MySQL driver, install `requirements.txt`, then on each start run `migrate`, `collectstatic` and the **gunicorn** web server.
+- **`settings.py`** checks whether it's running on Railway (`ON_RAILWAY`). If it is, it reads the database details from the `MYSQL_URL` variable, turns debug off, and uses **WhiteNoise** to serve the CSS and JavaScript.
+- On the laptop, nothing changes: it still uses `local_settings.py` and the local MySQL server.
+
+Railway setup (one time): create a project from this GitHub repo, add a **MySQL** database, add the variable `MYSQL_URL = ${{MySQL.MYSQL_URL}}` to the web service, then click **Generate Domain** under Networking. Every push to GitHub redeploys automatically.
+
 ## Project structure
 
 ```
 IT PROJECT/
 ├── manage.py                  Django's command tool
 ├── requirements.txt           Python packages the project needs
+├── Dockerfile                 How Railway builds and starts the live website
 ├── records_system/            Project settings
 │   ├── settings.py            Database connection, installed apps, time zone
 │   ├── local_settings.py      Secret key + MySQL password (stays on this computer, not on GitHub)

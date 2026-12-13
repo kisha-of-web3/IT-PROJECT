@@ -1,0 +1,8 @@
+venv/
+.git/
+__pycache__/
+*.pyc
+records_system/local_settings.py
+staticfiles/
+db.sqlite3
+.vscode/

@@ -10,12 +10,27 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import hashlib
+import os
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
-# Secrets (secret key and database password) are kept in local_settings.py,
-# which stays on this computer and is NOT uploaded to GitHub.
-# On a new computer: copy local_settings.example.py to local_settings.py and fill it in.
-from .local_settings import SECRET_KEY as LOCAL_SECRET_KEY, DB_PASSWORD
+# Are we running on Railway (the live website)? Railway sets this variable automatically.
+ON_RAILWAY = "RAILWAY_ENVIRONMENT" in os.environ
+
+if ON_RAILWAY:
+    # Live website: settings come from Railway's "Variables" tab instead of a file.
+    mysql = urlparse(os.environ.get("MYSQL_URL", ""))  # e.g. mysql://user:password@host:3306/railway
+    DB_PASSWORD = unquote(mysql.password or "")
+    # Use SECRET_KEY from Railway if it was set; otherwise make one from the database password,
+    # which only Railway knows (so it is still secret and stays the same between restarts).
+    LOCAL_SECRET_KEY = os.environ.get("SECRET_KEY") or hashlib.sha256(
+        ("django-secret-" + DB_PASSWORD).encode()).hexdigest()
+else:
+    # Laptop: secrets (secret key and database password) are kept in local_settings.py,
+    # which stays on this computer and is NOT uploaded to GitHub.
+    # On a new computer: copy local_settings.example.py to local_settings.py and fill it in.
+    from .local_settings import SECRET_KEY as LOCAL_SECRET_KEY, DB_PASSWORD
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -28,9 +43,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = LOCAL_SECRET_KEY  # real value lives in local_settings.py
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = not ON_RAILWAY  # debug pages on the laptop only, never on the live website
 
 ALLOWED_HOSTS = []
+if ON_RAILWAY:
+    ALLOWED_HOSTS = [".up.railway.app", os.environ.get("RAILWAY_PUBLIC_DOMAIN", "")]
+    CSRF_TRUSTED_ORIGINS = ["https://*.up.railway.app"]
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")  # Railway serves the site over HTTPS
 
 
 # Application definition
@@ -54,6 +73,9 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+if ON_RAILWAY:
+    # WhiteNoise lets the live website serve our CSS and JavaScript files
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 
 ROOT_URLCONF = 'records_system.urls'
 
@@ -88,6 +110,14 @@ DATABASES = {
         'PORT': '3306',
     }
 }
+if ON_RAILWAY:
+    # Live website: use the MySQL database that Railway created
+    DATABASES['default'].update({
+        'NAME': mysql.path.lstrip('/'),
+        'USER': unquote(mysql.username or ''),
+        'HOST': mysql.hostname or '',
+        'PORT': str(mysql.port or 3306),
+    })
 
 
 # Password validation
@@ -134,4 +164,5 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Extra settings for one particular computer or server (for example the live site),
 # such as DEBUG = False, ALLOWED_HOSTS or a different DATABASES block.
 # Anything defined in local_settings.py replaces the value above.
-from .local_settings import *  # noqa: E402,F401,F403
+if not ON_RAILWAY:
+    from .local_settings import *  # noqa: E402,F401,F403
