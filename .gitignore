@@ -14,3 +14,6 @@ db.sqlite3
 # Editor / OS files
 .vscode/
 Thumbs.db
+
+# Collected static files (created on the live server by collectstatic)
+staticfiles/

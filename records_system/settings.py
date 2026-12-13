@@ -123,8 +123,15 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # where 'collectstatic' gathers CSS/JS for the live server
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# Extra settings for one particular computer or server (for example the live site),
+# such as DEBUG = False, ALLOWED_HOSTS or a different DATABASES block.
+# Anything defined in local_settings.py replaces the value above.
+from .local_settings import *  # noqa: E402,F401,F403
