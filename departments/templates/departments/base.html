@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Department Records{% endblock %} | DRMS</title>
+    <link rel="stylesheet" href="{% static 'departments/css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="{% url 'department_list' %}" class="logo">Department Records</a>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}" role="status">
+                    <span>{{ message }}</span>
+                    <button type="button" class="alert-close" aria-label="Close message">&times;</button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">Department Records Management System</div>
+    </footer>
+
+    <script src="{% static 'departments/js/script.js' %}"></script>
+</body>
+</html>

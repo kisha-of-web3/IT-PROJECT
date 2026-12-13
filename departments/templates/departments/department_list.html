@@ -1,0 +1,77 @@
+{% extends "departments/base.html" %}
+
+{% block title %}All Departments{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Departments</h1>
+    <a href="{% url 'department_add' %}" class="btn btn-primary">+ Add department</a>
+</div>
+
+<form method="get" action="{% url 'department_list' %}" class="search-form" role="search">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search by department name" aria-label="Search by department name">
+    <button type="submit" class="btn btn-primary">Search</button>
+    {% if query %}
+        <a href="{% url 'department_list' %}" class="btn btn-light">Clear</a>
+    {% endif %}
+</form>
+
+<p class="result-count">
+    {% if query %}
+        {{ departments|length }} result{{ departments|length|pluralize }} for "<strong>{{ query }}</strong>"
+    {% else %}
+        {{ departments|length }} department{{ departments|length|pluralize }} registered
+    {% endif %}
+</p>
+
+{% if departments %}
+    <div class="card-list">
+        {% for department in departments %}
+            <article class="card">
+                <div class="card-top">
+                    <h2 class="department-name">{{ department.name }}</h2>
+                    <span class="badge">ID {{ department.id }}</span>
+                </div>
+
+                {% if department.description %}
+                    <p class="description">{{ department.description }}</p>
+                {% endif %}
+
+                <dl class="details">
+                    <div>
+                        <dt>Email</dt>
+                        <dd><a href="mailto:{{ department.contact_email }}">{{ department.contact_email }}</a></dd>
+                    </div>
+                    <div>
+                        <dt>Phone</dt>
+                        <dd><a href="tel:{{ department.contact_phone }}">{{ department.contact_phone }}</a></dd>
+                    </div>
+                    <div>
+                        <dt>Created</dt>
+                        <dd>{{ department.date_created|date:"j M Y, g:i a" }}</dd>
+                    </div>
+                    <div>
+                        <dt>Last updated</dt>
+                        <dd>{{ department.date_updated|date:"j M Y, g:i a" }}</dd>
+                    </div>
+                </dl>
+
+                <div class="card-actions">
+                    <a href="{% url 'department_edit' department.id %}" class="btn btn-light">Edit</a>
+                    <a href="{% url 'department_delete' department.id %}" class="btn btn-danger-outline">Delete</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        {% if query %}
+            <p>No department name contains "<strong>{{ query }}</strong>".</p>
+            <a href="{% url 'department_list' %}" class="btn btn-light">Show all departments</a>
+        {% else %}
+            <p>No departments have been registered yet.</p>
+            <a href="{% url 'department_add' %}" class="btn btn-primary">Add the first department</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

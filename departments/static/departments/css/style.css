@@ -1,0 +1,336 @@
+/* ==========================================================
+   Department Records — styles
+   Mobile-first: the base rules are for phones.
+   The @media rules at the bottom add changes for bigger screens.
+   ========================================================== */
+
+:root {
+    --primary: #1f4e79;
+    --primary-dark: #163a5a;
+    --danger: #b42318;
+    --text: #1d2939;
+    --muted: #667085;
+    --border: #e4e7ec;
+    --bg: #f5f7fa;
+    --white: #ffffff;
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main { flex: 1; }
+
+a { color: var(--primary); }
+
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ---------- Header & footer ---------- */
+.site-header {
+    background: var(--primary);
+    padding: 14px 0;
+    margin-bottom: 20px;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+.site-footer {
+    margin-top: 32px;
+    padding: 16px 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* ---------- Headings ---------- */
+.page-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn-primary { background: var(--primary); color: var(--white); }
+.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-light { background: var(--white); color: var(--text); border-color: var(--border); }
+.btn-light:hover { background: var(--bg); }
+
+.btn-danger { background: var(--danger); color: var(--white); }
+.btn-danger:hover { background: #912018; }
+
+.btn-danger-outline { background: var(--white); color: var(--danger); border-color: #fecdca; }
+.btn-danger-outline:hover { background: #fef3f2; }
+
+.btn:disabled { opacity: 0.7; cursor: wait; }
+
+/* ---------- Search ---------- */
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.search-form input {
+    flex: 1 1 100%;          /* full width on phones */
+    padding: 10px 12px;
+    font-size: 1rem;         /* 16px stops phones from zooming in */
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.search-form .btn { flex: 1; }
+
+.result-count {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 12px 0;
+}
+
+/* ---------- Department cards ---------- */
+.card-list {
+    display: grid;
+    gap: 12px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.badge {
+    flex-shrink: 0;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.description {
+    margin: 8px 0 0;
+    color: var(--muted);
+}
+
+.details {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0;
+}
+
+.details dt {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+}
+
+.details dd {
+    margin: 0;
+    word-break: break-word;  /* long emails wrap instead of overflowing */
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.card-actions .btn { flex: 1; padding: 8px 12px; }
+
+/* ---------- Forms ---------- */
+.form-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+}
+
+.form-group { margin-bottom: 16px; }
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.required { color: var(--danger); }
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;         /* 16px stops phones from zooming in */
+    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.has-error input,
+.has-error textarea { border-color: var(--danger); }
+
+.field-error {
+    color: var(--danger);
+    font-size: 0.875rem;
+    margin: 6px 0 0;
+}
+
+.help-text {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: 6px 0 0;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;  /* stacked, full-width buttons on phones */
+    gap: 8px;
+    margin-top: 20px;
+}
+
+/* ---------- Messages & empty state ---------- */
+.alert {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    transition: opacity 0.4s ease;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    background: #ecfdf3;
+    color: #05603a;
+    border: 1px solid #abefc6;
+}
+
+.alert.fade-out { opacity: 0; }
+
+.alert-close {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+mark {
+    background: #fff3b0;
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 2px;
+}
+
+/* ---------- Delete confirmation ---------- */
+.confirm-question {
+    margin: 0 0 4px;
+    font-size: 1.1rem;
+}
+
+.confirm-card .details {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin: 16px 0 0;
+}
+
+.alert-error { background: #fef3f2; color: var(--danger); border-color: #fecdca; }
+
+.empty-state .btn { margin-top: 8px; }
+
+.empty-state {
+    background: var(--white);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ==========================================================
+   Bigger screens (tablets and up)
+   ========================================================== */
+@media (min-width: 640px) {
+    .form-card { padding: 24px; max-width: 640px; }
+    .form-actions { flex-direction: row; }
+    .card-actions .btn { flex: 0 0 auto; }
+
+    .search-form input { flex: 1 1 auto; }
+    .search-form .btn { flex: 0 0 auto; }
+
+    .details { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 900px) {
+    .card-list { grid-template-columns: 1fr 1fr; }
+    .details { grid-template-columns: 1.4fr 1fr; }  /* more room for long email addresses */
+}

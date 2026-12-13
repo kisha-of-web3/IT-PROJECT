@@ -1,0 +1,16 @@
+# Python virtual environment (each computer creates its own)
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Secrets: secret key and database password
+records_system/local_settings.py
+
+# Local SQLite database (not used, MySQL is used instead)
+db.sqlite3
+
+# Editor / OS files
+.vscode/
+Thumbs.db

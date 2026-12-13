@@ -1,0 +1,41 @@
+{% extends "departments/base.html" %}
+
+{% block title %}Delete {{ department.name }}{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Delete department</h1>
+</div>
+
+<div class="form-card confirm-card">
+    <p class="confirm-question">
+        Are you sure you want to delete <strong>{{ department.name }}</strong>?
+    </p>
+    <p class="help-text">This permanently removes the record from the database and cannot be undone.</p>
+
+    <dl class="details">
+        <div>
+            <dt>ID</dt>
+            <dd>{{ department.id }}</dd>
+        </div>
+        <div>
+            <dt>Email</dt>
+            <dd>{{ department.contact_email }}</dd>
+        </div>
+        <div>
+            <dt>Phone</dt>
+            <dd>{{ department.contact_phone }}</dd>
+        </div>
+        <div>
+            <dt>Created</dt>
+            <dd>{{ department.date_created|date:"j M Y, g:i a" }}</dd>
+        </div>
+    </dl>
+
+    <form method="post" class="form-actions">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a href="{% url 'department_list' %}" class="btn btn-light">No, go back</a>
+    </form>
+</div>
+{% endblock %}
